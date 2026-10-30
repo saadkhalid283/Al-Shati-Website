@@ -3,6 +3,7 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://alshaticooling.com";
 
 export const AW_ID = "AW-18234387646";
+export const GA_ID = "G-102Y7PQXV7";
 
 export const WA_NUMBER = "966580592468";
 export const PHONE_PRIMARY = "+966580592468";

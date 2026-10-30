@@ -1,6 +1,6 @@
 import Script from "next/script";
 import { Fustat, Kufam } from "next/font/google";
-import { AW_ID } from "@/lib/constants";
+import { AW_ID, GA_ID } from "@/lib/constants";
 import { businessJsonLd, jsonLdHtml } from "@/lib/seo";
 import type { Lang } from "@/lib/types";
 import { GtagEvents } from "./GtagEvents";
@@ -27,13 +27,13 @@ export function RootShell({ lang, children }: { lang: Lang; children: React.Reac
           dangerouslySetInnerHTML={jsonLdHtml(businessJsonLd(lang))}
         />
         {children}
-        {/* Google Ads tag (gtag.js) */}
+        {/* Google tag (gtag.js): Google Ads + Google Analytics 4 */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${AW_ID}`}
           strategy="afterInteractive"
         />
         <Script id="gtag-init" strategy="afterInteractive">
-          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${AW_ID}');`}
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${AW_ID}');gtag('config','${GA_ID}');`}
         </Script>
         <GtagEvents />
       </body>
