@@ -14,6 +14,7 @@ import {
   type Booking,
 } from "@/lib/booking";
 import type { Appliance } from "@/lib/landing-copy";
+import { sheetNote } from "@/lib/pricing";
 import type { Lang } from "@/lib/types";
 import { WhatsAppIcon } from "./Icons";
 import { AcIllus, FridgeIllus, WasherIllus } from "./Illus";
@@ -154,6 +155,9 @@ export function BookingSheet({ lang }: { lang: Lang }) {
 
           {b.appliance && (
             <>
+              <p className="bk-fee" key={`fee-${b.appliance}`}>
+                {sheetNote(b.appliance, lang)}
+              </p>
               <div className="bk__step" key={`p-${b.appliance}`}>
                 <div className="bk__label">
                   <b>2</b> {t.steps.problem}

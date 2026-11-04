@@ -6,10 +6,12 @@ import { heatCopy } from "@/lib/heat-copy";
 import { landingCopy, type Appliance } from "@/lib/landing-copy";
 import { jsonLdHtml } from "@/lib/seo";
 import { pageHref } from "@/lib/site-nav";
+import { CHECK_FEE, CURRENCY, pricingCopy } from "@/lib/pricing";
 import type { Lang } from "@/lib/types";
 import { FridgeTemps, HeroTemp } from "./LiveTemp";
 import { ILLUS } from "./Illus";
 import { AcAnim, WasherAnim } from "./HeroAppliances";
+import { PriceBlock, PriceChip } from "./PriceSection";
 import { BrandWall, Breadcrumbs, PhotoBanner, CallButtons, Cooldown, ContactBlock, FaqBlock, PageShell, faqJsonLd } from "./parts";
 
 const reviewSets: Record<Appliance, number[]> = {
@@ -34,6 +36,12 @@ export function ApplianceLanding({ appliance, lang }: { appliance: Appliance; la
     url: `${SITE_URL}${pageHref(appliance, lang)}`,
     areaServed: { "@type": "City", name: "Jeddah" },
     provider: { "@id": `${SITE_URL}/#business` },
+    offers: {
+      "@type": "Offer",
+      name: pricingCopy[lang].offerDesc,
+      price: String(CHECK_FEE[appliance]),
+      priceCurrency: CURRENCY,
+    },
   };
 
   return (
@@ -81,6 +89,7 @@ export function ApplianceLanding({ appliance, lang }: { appliance: Appliance; la
           </a>
           <span>{c.hero.hours}</span>
         </p>
+        <PriceChip appliance={appliance} lang={lang} />
       </section>
 
       <PhotoBanner lang={lang} page={appliance} />
@@ -105,6 +114,8 @@ export function ApplianceLanding({ appliance, lang }: { appliance: Appliance; la
           ))}
         </ul>
       </section>
+
+      <PriceBlock appliance={appliance} lang={lang} />
 
       <BrandWall lang={lang} kind={appliance} />
 

@@ -120,7 +120,7 @@ export function HeroAppliances({
 }: {
   label: string;
   tap: string;
-  items: { name: string; note: string; href: string }[];
+  items: { name: string; note: string; href: string; price?: string }[];
 }) {
   return (
     <nav className="ha" aria-label={label}>
@@ -144,6 +144,7 @@ export function HeroAppliances({
                 </span>
                 <b>{p.name}</b>
                 <span className="ha__note">{p.note}</span>
+                {p.price && <span className="ha__price">{p.price}</span>}
                 <span className="ha__book" aria-hidden>
                   {tap}
                 </span>

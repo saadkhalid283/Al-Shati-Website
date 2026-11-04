@@ -1,6 +1,7 @@
 import { brandsFor } from "./brands";
 import { heatCopy } from "./heat-copy";
 import { landingCopy, type Appliance } from "./landing-copy";
+import { feeText, pricingCopy } from "./pricing";
 import type { Lang } from "./types";
 
 export const APPLIANCES: Appliance[] = ["washer", "fridge", "ac"];
@@ -115,6 +116,7 @@ export function buildMessage(b: Booking, lang: Lang) {
   if (b.problem) lines.push(`- ${t.msg.problem}: ${b.problem}`);
   if (b.district?.trim()) lines.push(`- ${t.msg.district}: ${b.district.trim()}`);
   if (b.when) lines.push(`- ${t.msg.when}: ${b.when}`);
+  if (b.appliance) lines.push(`- ${pricingCopy[lang].waFee}: ${feeText(b.appliance, lang)}`);
   if (b.note.trim()) lines.push(`- ${t.msg.note}: ${b.note.trim()}`);
   return lines.join("\n");
 }

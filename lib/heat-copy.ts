@@ -1,8 +1,9 @@
 import { RATING, REVIEW_COUNT } from "./constants";
+import { ar } from "./digits";
+import { homePriceFaq } from "./pricing";
 import type { Lang } from "./types";
 
-export const ar = (v: string | number) =>
-  String(v).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[+d]).replace(".", "٫");
+export { ar };
 
 export interface HeatCopy {
   dir: "rtl" | "ltr";
@@ -121,6 +122,7 @@ export const heatCopy: Record<Lang, HeatCopy> = {
       h2: "قبل ما تتصل.",
       items: [
         { q: "تجون نفس اليوم؟", a: "غالباً نعم. كلّمنا اتصال أو واتساب، وعادة يوصلك الفني بنفس اليوم." },
+        homePriceFaq("ar"),
         { q: "وش الأجهزة اللي تصلحونها؟", a: "الغسالات العادي والأتوماتيك، الثلاجات بجميع أنواعها، والمكيفات (سبليت، شباك، مركزي). ونركّب وننظف المكيفات بعد." },
         { q: "تصلحون أي ماركة؟", a: "إيه، كل الماركات المنتشرة في السعودية: سامسونج، إل جي، ويرلبول، بوش، هاير، هايسنس، ميديا، زامل، جري، كاريير، توشيبا، شارب وغيرها." },
         { q: "أي أحياء تخدمون؟", a: "محلنا في حي الشمالية، ونخدم الشمالية والحمراء والروضة والسلامة والنعيم والصفا والمروة وأبحر وباقي جدة." },
@@ -222,6 +224,7 @@ export const heatCopy: Record<Lang, HeatCopy> = {
       h2: "Before you call.",
       items: [
         { q: "Can you come today?", a: "Usually, yes. Call or WhatsApp us and a technician is normally with you the same day." },
+        homePriceFaq("en"),
         { q: "What do you repair?", a: "Regular and automatic washing machines, every type of fridge, and ACs (split, window, central). We also install and clean ACs." },
         { q: "Which brands do you repair?", a: "Every brand sold in Saudi Arabia: Samsung, LG, Whirlpool, Bosch, Haier, Hisense, Midea, Zamil, Gree, Carrier, Toshiba, Sharp and more." },
         { q: "Which areas do you cover?", a: "Our shop is in Ash Shamaliyah. We cover Ash Shamaliyah, Al Hamra, Al Rawdah, As Salamah, An Naim, As Safa, Al Marwah, Obhur and the rest of Jeddah." },

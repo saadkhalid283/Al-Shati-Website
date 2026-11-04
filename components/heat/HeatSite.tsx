@@ -9,6 +9,8 @@ import type { Lang } from "@/lib/types";
 import { HeroTemp } from "./LiveTemp";
 import { BrandWall, CallButtons, Cooldown, ContactBlock, FaqBlock, PageShell, faqJsonLd } from "./parts";
 import { HeroAppliances } from "./HeroAppliances";
+import { PriceSection } from "./PriceSection";
+import { APPLIANCE_ORDER, feeText, pricingCopy } from "@/lib/pricing";
 
 export function HeatSite({ lang }: { lang: Lang }) {
   const c = heatCopy[lang];
@@ -70,7 +72,14 @@ export function HeatSite({ lang }: { lang: Lang }) {
             <span>{c.hero.hours}</span>
           </p>
 
-          <HeroAppliances label={c.pick.label} tap={c.pick.tap} items={c.pick.items} />
+          <HeroAppliances
+            label={c.pick.label}
+            tap={c.pick.tap}
+            items={c.pick.items.map((it, i) => ({
+              ...it,
+              price: pricingCopy[lang].heroCard.replace("{fee}", feeText(APPLIANCE_ORDER[i], lang)),
+            }))}
+          />
 
         </section>
 
@@ -101,6 +110,8 @@ export function HeatSite({ lang }: { lang: Lang }) {
           </ul>
           <p className="h-extras">{c.services.extras.join("  ·  ")}</p>
         </section>
+
+        <PriceSection lang={lang} />
 
         <PhotoMosaic lang={lang} />
 

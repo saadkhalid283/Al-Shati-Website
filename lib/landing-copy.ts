@@ -1,3 +1,4 @@
+import { priceFaq } from "./pricing";
 import type { Lang } from "./types";
 
 export type Appliance = "washer" | "fridge" | "ac";
@@ -69,7 +70,7 @@ export const landingCopy: Record<Appliance, Record<Lang, LandingCopy>> = {
           { q: "تصلحون العادي والأتوماتيك؟", a: "إيه، الاثنين، ومعها أعطال اللوحات الإلكترونية." },
           { q: "أي ماركات غسالات تصلحون؟", a: "كل الماركات المنتشرة في السعودية: سامسونج، إل جي، ويرلبول، بوش، سيمنس، أريستون، هاير، بيكو، إلكترولوكس، إنديست وغيرها." },
           { q: "تجون للبيت؟", a: "إيه، الفني يجيك ويفحص الغسالة في مكانها ويقول لك وش العطل قبل ما يبدأ." },
-          { q: "كم يكلف الإصلاح؟", a: "يعتمد على العطل. الفني يشخّص أول ويقول لك السعر بوضوح قبل أي شغل، بدون رسوم مخفية." },
+          priceFaq("washer", "ar"),
           { q: "تجون نفس اليوم؟", a: "غالباً نعم. كلّمنا اتصال أو واتساب، وعادة يوصلك الفني بنفس اليوم." },
           { q: "فيه ضمان؟", a: "إيه، على كل إصلاح ضمان. اسأل الفني عن تفاصيل الضمان على شغلك." },
         ],
@@ -121,7 +122,7 @@ export const landingCopy: Record<Appliance, Record<Lang, LandingCopy>> = {
           { q: "Do you fix regular and automatic machines?", a: "Yes, both, including electronic control board faults." },
           { q: "Which washer brands do you repair?", a: "Every brand sold in Saudi: Samsung, LG, Whirlpool, Bosch, Siemens, Ariston, Haier, Beko, Electrolux, Indesit and more." },
           { q: "Do you come to the house?", a: "Yes. The technician checks the machine where it is and tells you the fault before starting." },
-          { q: "How much does a repair cost?", a: "It depends on the fault. The technician diagnoses first and tells you the price clearly before any work, with no hidden fees." },
+          priceFaq("washer", "en"),
           { q: "Can you come today?", a: "Usually, yes. Call or WhatsApp us and a technician is normally with you the same day." },
           { q: "Is it guaranteed?", a: "Yes, every repair comes with a guarantee. Ask the technician for the terms on your job." },
         ],
@@ -177,7 +178,7 @@ export const landingCopy: Record<Appliance, Record<Lang, LandingCopy>> = {
           { q: "أي ماركات ثلاجات تصلحون؟", a: "كل الماركات المنتشرة في السعودية: سامسونج، إل جي، ويرلبول، بوش، هيتاشي، توشيبا، شارب، باناسونيك، هاير، هايسنس وغيرها." },
           { q: "تعبّون غاز للثلاجة؟", a: "إيه. الفني يشخّص أول إذا فيه تسريب، ويعبّي الغاز إذا احتاجت." },
           { q: "تجون للبيت؟", a: "إيه، الفني يجيك ويفحص الثلاجة في مكانها ويقول لك وش العطل قبل ما يبدأ." },
-          { q: "كم يكلف الإصلاح؟", a: "يعتمد على العطل. الفني يشخّص أول ويقول لك السعر بوضوح قبل أي شغل، بدون رسوم مخفية." },
+          priceFaq("fridge", "ar"),
           { q: "فيه ضمان؟", a: "إيه، على كل إصلاح ضمان. اسأل الفني عن تفاصيل الضمان على شغلك." },
         ],
       },
@@ -230,7 +231,7 @@ export const landingCopy: Record<Appliance, Record<Lang, LandingCopy>> = {
           { q: "Which fridge brands do you repair?", a: "Every brand sold in Saudi: Samsung, LG, Whirlpool, Bosch, Hitachi, Toshiba, Sharp, Panasonic, Haier, Hisense and more." },
           { q: "Do you do gas refills?", a: "Yes. The technician first checks for a leak, then refills the gas if it needs it." },
           { q: "Do you come to the house?", a: "Yes. The technician checks the fridge where it is and tells you the fault before starting." },
-          { q: "How much does a repair cost?", a: "It depends on the fault. The technician diagnoses first and tells you the price clearly before any work, with no hidden fees." },
+          priceFaq("fridge", "en"),
           { q: "Is it guaranteed?", a: "Yes, every repair comes with a guarantee. Ask the technician for the terms on your job." },
         ],
       },
@@ -281,6 +282,7 @@ export const landingCopy: Record<Appliance, Record<Lang, LandingCopy>> = {
         h2: "أسئلة عن المكيفات.",
         items: [
           { q: "أي أنواع مكيفات تصلحون؟", a: "السبليت والشباك والتكييف المركزي للبيوت." },
+          priceFaq("ac", "ar"),
           { q: "تعبّون فريون؟", a: "إيه. الفني يشخّص أول إذا فيه تسريب، ويعبّي الفريون إذا احتاج." },
           { q: "تنظفون وتعقّمون المكيفات؟", a: "إيه، ننظف ونعقّم المكيفات، ونسوي صيانة دورية وتركيب." },
           { q: "أي ماركات مكيفات تصلحون؟", a: "كل الماركات المنتشرة في السعودية: زامل، جري، إل جي، سامسونج، كاريير، ميديا، هاير، توشيبا، شارب، دايكن وغيرها." },
@@ -332,6 +334,7 @@ export const landingCopy: Record<Appliance, Record<Lang, LandingCopy>> = {
         h2: "AC questions.",
         items: [
           { q: "Which AC types do you repair?", a: "Split, window and home central AC systems." },
+          priceFaq("ac", "en"),
           { q: "Do you refill refrigerant?", a: "Yes. The technician first checks for a leak, then refills if it needs it." },
           { q: "Do you clean and sanitize ACs?", a: "Yes, we clean and sanitize ACs, and do routine maintenance and installation." },
           { q: "Which AC brands do you repair?", a: "Every brand sold in Saudi: Zamil, Gree, LG, Samsung, Carrier, Midea, Haier, Toshiba, Sharp, Daikin and more." },
