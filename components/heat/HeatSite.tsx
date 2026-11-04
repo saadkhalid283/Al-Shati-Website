@@ -11,6 +11,7 @@ import { BrandWall, CallButtons, Cooldown, ContactBlock, FaqBlock, PageShell, fa
 import { HeroAppliances } from "./HeroAppliances";
 import { PriceSection } from "./PriceSection";
 import { APPLIANCE_ORDER, feeText, pricingCopy } from "@/lib/pricing";
+import { pageHref } from "@/lib/site-nav";
 
 export function HeatSite({ lang }: { lang: Lang }) {
   const c = heatCopy[lang];
@@ -77,8 +78,9 @@ export function HeatSite({ lang }: { lang: Lang }) {
             tap={c.pick.tap}
             items={c.pick.items.map((it, i) => ({
               ...it,
-              price: pricingCopy[lang].heroCard.replace("{fee}", feeText(APPLIANCE_ORDER[i], lang)),
+              price: { fee: feeText(APPLIANCE_ORDER[i], lang), kind: pricingCopy[lang].heroKind },
             }))}
+            foot={{ text: pricingCopy[lang].heroFoot, more: pricingCopy[lang].more, href: pageHref("pricing", lang) }}
           />
 
         </section>

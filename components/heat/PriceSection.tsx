@@ -1,10 +1,14 @@
-import { heatCopy } from "@/lib/heat-copy";
+import { RATING, SITE_URL } from "@/lib/constants";
+import { ar, heatCopy } from "@/lib/heat-copy";
 import type { Appliance } from "@/lib/landing-copy";
-import { APPLIANCE_ORDER, feeParts, feeText, pricingCopy, withFee } from "@/lib/pricing";
+import { APPLIANCE_ORDER, CHECK_FEE, CURRENCY, feeParts, feeText, pricingCopy, pricingFaqs, withFee } from "@/lib/pricing";
+import { jsonLdHtml } from "@/lib/seo";
+import { pageHref } from "@/lib/site-nav";
 import type { Lang } from "@/lib/types";
 import { BookButton } from "./BookButton";
 import { CallButtons } from "./CallButtons";
 import { ILLUS } from "./Illus";
+import { FaqBlock, faqJsonLd } from "./parts";
 
 /** Big price, currency small: "١٠٠ ريال" in Arabic, "SAR 100" in English. */
 function Price({ appliance, lang }: { appliance: Appliance; lang: Lang }) {
@@ -41,6 +45,36 @@ function CallStrip({ lang, lead }: { lang: Lang; lead: string }) {
   );
 }
 
+/** The three check-fee cards. Used on the home page and the pricing page. */
+export function PriceCards({ lang }: { lang: Lang }) {
+  const p = pricingCopy[lang];
+  return (
+    <ul className="pr__grid">
+      {APPLIANCE_ORDER.map((k) => {
+        const Il = ILLUS[k];
+        return (
+          <li key={k} className={`pr__card pr__card--${k}`}>
+            <Il className="pr__il" />
+            <div className="pr__head">
+              <h3 className="pr__name">{p.names[k]}</h3>
+              <div className="pr__kind">{p.kind}</div>
+              <Price appliance={k} lang={lang} />
+            </div>
+            <ul className="pr__pts">
+              {p.points.map((pt) => (
+                <li key={pt}>{pt}</li>
+              ))}
+            </ul>
+            <BookButton appliance={k} className="pr__book">
+              {p.book}
+            </BookButton>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 /** Home page: the three check fees side by side. */
 export function PriceSection({ lang }: { lang: Lang }) {
   const p = pricingCopy[lang];
@@ -50,29 +84,10 @@ export function PriceSection({ lang }: { lang: Lang }) {
       <h2 className="h-h2">{p.h2}</h2>
       <p className="h-lede">{p.sub}</p>
 
-      <ul className="pr__grid">
-        {APPLIANCE_ORDER.map((k) => {
-          const Il = ILLUS[k];
-          return (
-            <li key={k} className={`pr__card pr__card--${k}`}>
-              <Il className="pr__il" />
-              <div className="pr__head">
-                <h3 className="pr__name">{p.names[k]}</h3>
-                <div className="pr__kind">{p.kind}</div>
-                <Price appliance={k} lang={lang} />
-              </div>
-              <ul className="pr__pts">
-                {p.points.map((pt) => (
-                  <li key={pt}>{pt}</li>
-                ))}
-              </ul>
-              <BookButton appliance={k} className="pr__book">
-                {p.book}
-              </BookButton>
-            </li>
-          );
-        })}
-      </ul>
+      <PriceCards lang={lang} />
+      <a href={pageHref("pricing", lang)} className="h-link pr__more">
+        {p.more}
+      </a>
 
       <CallStrip lang={lang} lead="pricing" />
     </section>
@@ -108,6 +123,9 @@ export function PriceBlock({ appliance, lang }: { appliance: Appliance; lang: La
           {p.page.book}
         </BookButton>
       </div>
+      <a href={pageHref("pricing", lang)} className="h-link pr__more">
+        {p.more}
+      </a>
 
       <CallStrip lang={lang} lead={`${appliance}-pricing`} />
     </section>
@@ -122,5 +140,83 @@ export function PriceChip({ appliance, lang }: { appliance: Appliance; lang: Lan
     <a href="#pricing" className="pr-chip">
       {text}
     </a>
+  );
+}
+
+/** Body of the /pricing page: fees, what they cover, why the repair price follows the check, steps, FAQs. */
+export function PricingBody({ lang }: { lang: Lang }) {
+  const p = pricingCopy[lang];
+  const g = p.pg;
+  const isAr = lang === "ar";
+  const faqs = pricingFaqs(lang);
+  const rating = isAr ? `★ ${ar(RATING)} على جوجل` : `★ ${RATING} on Google`;
+
+  const serviceLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: isAr ? "تصليح غسالات وثلاجات ومكيفات في جدة" : "Washer, fridge and AC repair in Jeddah",
+    url: `${SITE_URL}${pageHref("pricing", lang)}`,
+    areaServed: { "@type": "City", name: "Jeddah" },
+    provider: { "@id": `${SITE_URL}/#business` },
+    offers: APPLIANCE_ORDER.map((k) => ({
+      "@type": "Offer",
+      name: `${p.names[k]}: ${p.offerDesc}`,
+      price: String(CHECK_FEE[k]),
+      priceCurrency: CURRENCY,
+    })),
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(serviceLd)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(faqJsonLd(faqs))} />
+
+      <section id="prices" className="h-cold pr">
+        <h2 className="h-h2">{g.cardsH2}</h2>
+        <p className="h-lede">{g.cardsSub}</p>
+        <PriceCards lang={lang} />
+      </section>
+
+      <section className="h-ice pr">
+        <h2 className="h-h2">{g.coversH2}</h2>
+        <ul className="pr__pts pr__pts--big">
+          {g.covers.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+        <ul className="pr__trust">
+          {[rating, ...g.trust].map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="h-cold pr pr__why">
+        <h2 className="h-h2">{g.whyH2}</h2>
+        {g.why.map((t) => (
+          <p key={t}>{t}</p>
+        ))}
+      </section>
+
+      <section className="h-ice pr h-how">
+        <h2 className="h-h2">{g.stepsH2}</h2>
+        <ol className="h-steps pr__steps pr__steps--page">
+          {g.steps.map((s, i) => (
+            <li key={s.t}>
+              <span className="h-steps__n">{isAr ? "١٢٣"[i] : i + 1}</span>
+              <span>
+                <b>{s.t}</b> {s.d}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="h-cold pr">
+        <CallStrip lang={lang} lead="pricing-page" />
+      </section>
+
+      <FaqBlock h2={g.faqH2} items={faqs} id="price-faq" />
+    </>
   );
 }

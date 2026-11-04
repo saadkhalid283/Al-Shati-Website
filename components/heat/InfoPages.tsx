@@ -8,6 +8,7 @@ import { aboutCopy, areaNote, pagesCopy, type InfoPage } from "@/lib/pages-copy"
 import { jsonLdHtml } from "@/lib/seo";
 import type { Lang } from "@/lib/types";
 import { AcIllus, FridgeIllus, WasherIllus } from "./Illus";
+import { PricingBody } from "./PriceSection";
 import { BrandWall, Breadcrumbs, PhotoBanner, CallButtons, Cooldown, ContactBlock, FaqBlock, PageShell, faqJsonLd, spaced } from "./parts";
 
 /** Orange top of every info page: breadcrumb, headline, both buttons. */
@@ -61,6 +62,17 @@ export function InfoPageView({ page, lang }: { page: InfoPage; lang: Lang }) {
   const c = heatCopy[lang];
   const p = pagesCopy[page][lang];
   const isAr = lang === "ar";
+
+  if (page === "pricing") {
+    return (
+      <PageShell lang={lang} current="pricing" waMsg={p.waMsg}>
+        <InfoHero lang={lang} page="pricing" />
+        <Cooldown />
+        <PricingBody lang={lang} />
+        <ContactBlock c={c} />
+      </PageShell>
+    );
+  }
 
   if (page === "brands") {
     const t = { ar: ["غسالات.", "ثلاجات.", "مكيفات."], en: ["Washers.", "Fridges.", "ACs."] }[lang];

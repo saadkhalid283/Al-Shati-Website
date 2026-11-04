@@ -1,6 +1,7 @@
+import { feeText } from "./pricing";
 import type { Lang } from "./types";
 
-export type InfoPage = "brands" | "areas" | "reviews" | "about" | "faq" | "contact";
+export type InfoPage = "brands" | "areas" | "reviews" | "about" | "faq" | "contact" | "pricing";
 
 interface PageCopy {
   meta: { title: string; description: string };
@@ -11,6 +12,28 @@ interface PageCopy {
 }
 
 export const pagesCopy: Record<InfoPage, Record<Lang, PageCopy>> = {
+  pricing: {
+    ar: {
+      meta: {
+        title: "أسعار تصليح الغسالات والثلاجات والمكيفات في جدة",
+        description: `زيارة وفحص شامل: ${feeText("washer", "ar")} للغسالات والثلاجات، و${feeText("ac", "ar")} للمكيفات. وسعر الإصلاح نتفق عليه معك بمكالمة سريعة قبل أي شغل.`,
+      },
+      label: "الأسعار · جدة",
+      h1: "اعرف السعر قبل ما تحجز.",
+      sub: "رسوم ثابتة للزيارة والفحص الشامل، وسعر الإصلاح نتفق عليه معك بمكالمة سريعة أو واتساب. بوضوح، وقبل أي شغل.",
+      waMsg: "السلام عليكم، أبغى أعرف السعر",
+    },
+    en: {
+      meta: {
+        title: "Prices: Washer, Fridge and AC Repair in Jeddah",
+        description: `Visit and full check: ${feeText("washer", "en")} for washers and fridges, ${feeText("ac", "en")} for ACs. The repair price is settled with you on a quick call before any work.`,
+      },
+      label: "Prices · Jeddah",
+      h1: "Know the price before you book.",
+      sub: "A fixed fee for the visit and full check, and a repair price we settle with you on a quick call or WhatsApp. Clearly, and before any work.",
+      waMsg: "Hello, I'd like to know the price",
+    },
+  },
   brands: {
     ar: {
       meta: {
