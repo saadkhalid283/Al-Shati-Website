@@ -61,24 +61,24 @@ export const pagesCopy: Record<InfoPage, Record<Lang, PageCopy>> = {
   areas: {
     ar: {
       meta: {
-        title: "الأحياء اللي نخدمها في جدة",
+        title: "الأحياء اللي نخدمها في شمال جدة",
         description:
-          "من حي الشمالية لكل جدة: الروضة، الحمراء، السلامة، النعيم، الصفا، المروة، أبحر وغيرها. تصليح غسالات وثلاجات ومكيفات نفس اليوم.",
+          "نخدم شمال جدة أولاً: الشمالية، الروضة، الحمراء، السلامة، النعيم، الصفا، المروة، أبحر، ونوصل لباقي جدة. تصليح غسالات وثلاجات ومكيفات نفس اليوم.",
       },
-      label: "من حي الشمالية لكل جدة",
-      h1: "وين ما كنت في جدة.",
-      sub: "محلنا في حي الشمالية، وفنيينا يتحركون في كل جدة. اضغط على حيّك ونرتّب لك الزيارة.",
+      label: "شمال جدة أولاً",
+      h1: "قريبين منك في شمال جدة.",
+      sub: "محلنا في حي الشمالية، وفنيينا يخدمون شمال جدة أولاً، ونوصل لباقي جدة كمان. اضغط على حيّك ونرتّب لك الزيارة.",
       waMsg: "السلام عليكم، أبغى فني يجيني",
     },
     en: {
       meta: {
-        title: "Areas We Serve in Jeddah",
+        title: "Areas We Serve in North Jeddah",
         description:
-          "From Ash Shamaliyah to all of Jeddah: Al Rawdah, Al Hamra, As Salamah, An Naim, As Safa, Obhur and more. Same-day appliance repair.",
+          "North Jeddah first: Ash Shamaliyah, Al Rawdah, Al Hamra, As Salamah, An Naim, As Safa, Al Marwah, Obhur, and the rest of Jeddah too. Same-day appliance repair.",
       },
-      label: "From Ash Shamaliyah to all of Jeddah",
-      h1: "Wherever you are in Jeddah.",
-      sub: "Our shop is in Ash Shamaliyah and our technicians work across the city. Tap your district and we'll arrange the visit.",
+      label: "North Jeddah first",
+      h1: "Close by in North Jeddah.",
+      sub: "Our shop is in Ash Shamaliyah. Our technicians serve North Jeddah first, and the rest of the city too. Tap your district and we'll arrange the visit.",
       waMsg: "Hello, I need a technician to come to me",
     },
   },
@@ -195,7 +195,7 @@ export const aboutCopy: Record<Lang, {
     whoH2: "مين إحنا.",
     who: [
       "الشاطئ للتبريد ورشة في حي الشمالية بجدة، شغالة من أكثر من ٢٥ سنة في تصليح الغسالات والثلاجات والمكيفات.",
-      "نخدمك ٢٤ ساعة، ٧ أيام في الأسبوع، وفنيينا يروحون للعملاء في بيوتهم في كل جدة.",
+      "نخدمك ٢٤ ساعة، ٧ أيام في الأسبوع، وفنيينا يروحون للعملاء في بيوتهم في شمال جدة وباقي جدة.",
     ],
     howH2: "كيف نشتغل.",
     how: [

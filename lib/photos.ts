@@ -96,7 +96,7 @@ export const BANNERS: Record<string, { k: PhotoKey; tag: L2; title: L2; pos?: st
   fridge: { k: "fridge-repair", tag: { ar: "ثلاجات", en: "Fridges" }, title: { ar: "الماتور، الغاز، ومشاكل التبريد", en: "Compressor, gas and cooling faults" }, pos: "50% 55%" },
   ac: { k: "ac-living", tag: { ar: "مكيفات", en: "ACs" }, title: { ar: "سبليت، شباك، ومركزي", en: "Split, window and central" }, pos: "40% 30%" },
   brands: { k: "washer-door", tag: { ar: "كل الماركات", en: "Every brand" }, title: { ar: "من سامسونج لزامل، نعرفها كلها", en: "From Samsung to Zamil, we know them all" }, pos: "50% 45%" },
-  areas: { k: "ac-rooftop", tag: { ar: "كل جدة", en: "All of Jeddah" }, title: { ar: "من حي الشمالية لين البحر", en: "From Ash Shamaliyah to the coast" }, pos: "50% 60%" },
+  areas: { k: "ac-rooftop", tag: { ar: "شمال جدة", en: "North Jeddah" }, title: { ar: "من حي الشمالية لين البحر", en: "From Ash Shamaliyah to the coast" }, pos: "50% 60%" },
   reviews: { k: "ac-uniform", tag: { ar: "فريقنا", en: "Our team" }, title: { ar: "الفنيين اللي يطلبهم عملاؤنا بالاسم", en: "The technicians customers ask for" }, pos: "50% 25%" },
   about: { k: "shop-front", tag: { ar: "محلنا", en: "Our shop" }, title: { ar: "حي الشمالية، جدة", en: "Ash Shamaliyah, Jeddah" }, pos: "50% 22%" },
   faq: { k: "ac-office", tag: { ar: "٢٤/٧", en: "24/7" }, title: { ar: "بيوت ومكاتب", en: "Homes and offices" }, pos: "50% 30%" },

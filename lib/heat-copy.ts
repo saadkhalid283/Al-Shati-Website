@@ -74,7 +74,7 @@ export const heatCopy: Record<Lang, HeatCopy> = {
       h1b: "بيتك لازم يبرد.",
       stanza: ["الغسالة ما تعصر", "الثلاجة ما تبرّد", "المكيف ما يهبّ"],
       board: { title: "اليوم في جدة", broken: "عطلان", fixed: "تم الإصلاح" },
-      sub: "اتصال واحد، وفني الشاطئ عندك اليوم. أكثر من ٢٥ سنة وإحنا نخدم بيوت جدة.",
+      sub: "اتصال واحد، وفني الشاطئ عندك اليوم. أكثر من ٢٥ سنة وإحنا نخدم بيوت شمال جدة.",
       waNote: "نرد خلال دقائق",
       call: "اتصل الحين",
       wa: "واتساب",
@@ -125,7 +125,7 @@ export const heatCopy: Record<Lang, HeatCopy> = {
         homePriceFaq("ar"),
         { q: "وش الأجهزة اللي تصلحونها؟", a: "الغسالات العادي والأتوماتيك، الثلاجات بجميع أنواعها، والمكيفات (سبليت، شباك، مركزي). ونركّب وننظف المكيفات بعد." },
         { q: "تصلحون أي ماركة؟", a: "إيه، كل الماركات المنتشرة في السعودية: سامسونج، إل جي، ويرلبول، بوش، هاير، هايسنس، ميديا، زامل، جري، كاريير، توشيبا، شارب وغيرها." },
-        { q: "أي أحياء تخدمون؟", a: "محلنا في حي الشمالية، ونخدم الشمالية والحمراء والروضة والسلامة والنعيم والصفا والمروة وأبحر وباقي جدة." },
+        { q: "أي أحياء تخدمون؟", a: "محلنا في حي الشمالية، وتركيزنا على شمال جدة: الشمالية والحمراء والروضة والسلامة والنعيم والصفا والمروة وأبحر. وإذا كنت في حي ثاني من جدة، كلمنا ونرتّب لك." },
         { q: "فيه ضمان على الإصلاح؟", a: "إيه، على كل إصلاح ضمان. اسأل الفني عن تفاصيل الضمان على شغلك." },
         { q: "كيف أدفع؟", a: "كاش، مدى، أو تحويل بنكي." },
         { q: "متى تشتغلون؟", a: "٢٤ ساعة، ٧ أيام في الأسبوع. اتصل أو راسلنا واتساب أي وقت، حتى بالليل." },
@@ -133,7 +133,7 @@ export const heatCopy: Record<Lang, HeatCopy> = {
     },
     contact: {
       h2: "تعال، أو نجيك.",
-      sub: "محلنا في حي الشمالية، وفنيينا يتحركون في كل جدة.",
+      sub: "محلنا في حي الشمالية، وفنيينا يخدمون شمال جدة أولاً، ونوصل لباقي جدة كمان.",
       addressLabel: "العنوان",
       address: "٧٨٩١ شارع الأمير عبدالله الفيصل، حي الشمالية، جدة ٢٣٨١٥",
       hoursLabel: "الدوام",
@@ -142,7 +142,7 @@ export const heatCopy: Record<Lang, HeatCopy> = {
       primary: "واتساب واتصال",
       insta: "تابعنا على إنستقرام",
       mapTitle: "موقع الشاطئ للتبريد على الخريطة",
-      districtsLabel: "الأحياء التي نخدمها",
+      districtsLabel: "أحياء شمال جدة اللي نخدمها",
       districts: ["الشمالية", "الروضة", "الحمراء", "السلامة", "النعيم", "الصفا", "المروة", "أبحر"],
     },
     final: {
@@ -154,7 +154,7 @@ export const heatCopy: Record<Lang, HeatCopy> = {
     },
     sticky: { call: "اتصل", wa: "واتساب" },
     footer: {
-      tag: "إصلاح وصيانة الغسالات والثلاجات والمكيفات في جدة.",
+      tag: "إصلاح وصيانة الغسالات والثلاجات والمكيفات في شمال جدة وباقي جدة.",
       rights: "جميع الحقوق محفوظة",
       pages: [
         { label: "تصليح غسالات جدة", href: "/washing-machine-repair" },
@@ -176,7 +176,7 @@ export const heatCopy: Record<Lang, HeatCopy> = {
       h1b: "Your home shouldn't.",
       stanza: ["Washer won't spin", "Fridge won't chill", "AC won't blow"],
       board: { title: "Today in Jeddah", broken: "Broken", fixed: "Fixed" },
-      sub: "One call, and an Al-Shati technician is at your door today. 25+ years keeping Jeddah's homes running.",
+      sub: "One call, and an Al-Shati technician is at your door today. 25+ years keeping North Jeddah's homes running.",
       waNote: "Replies in minutes",
       call: "Call now",
       wa: "WhatsApp",
@@ -227,7 +227,7 @@ export const heatCopy: Record<Lang, HeatCopy> = {
         homePriceFaq("en"),
         { q: "What do you repair?", a: "Regular and automatic washing machines, every type of fridge, and ACs (split, window, central). We also install and clean ACs." },
         { q: "Which brands do you repair?", a: "Every brand sold in Saudi Arabia: Samsung, LG, Whirlpool, Bosch, Haier, Hisense, Midea, Zamil, Gree, Carrier, Toshiba, Sharp and more." },
-        { q: "Which areas do you cover?", a: "Our shop is in Ash Shamaliyah. We cover Ash Shamaliyah, Al Hamra, Al Rawdah, As Salamah, An Naim, As Safa, Al Marwah, Obhur and the rest of Jeddah." },
+        { q: "Which areas do you cover?", a: "Our shop is in Ash Shamaliyah and we focus on North Jeddah: Ash Shamaliyah, Al Hamra, Al Rawdah, As Salamah, An Naim, As Safa, Al Marwah and Obhur. Elsewhere in Jeddah? Call us and we'll arrange it." },
         { q: "Is the repair guaranteed?", a: "Yes, every repair comes with a guarantee. Ask the technician for the terms on your job." },
         { q: "How can I pay?", a: "Cash, Mada or bank transfer." },
         { q: "When are you open?", a: "24 hours a day, 7 days a week. Call or WhatsApp us any time, even at night." },
@@ -235,7 +235,7 @@ export const heatCopy: Record<Lang, HeatCopy> = {
     },
     contact: {
       h2: "Find us, or we'll come to you.",
-      sub: "Our shop is in Ash Shamaliyah, and our technicians work across Jeddah.",
+      sub: "Our shop is in Ash Shamaliyah. Our technicians serve North Jeddah first, and the rest of Jeddah too.",
       addressLabel: "Address",
       address: "7891 Prince Abdullah AlFaisal St, Ash Shamaliyah, Jeddah 23815",
       hoursLabel: "Hours",
@@ -244,7 +244,7 @@ export const heatCopy: Record<Lang, HeatCopy> = {
       primary: "WhatsApp and calls",
       insta: "Follow us on Instagram",
       mapTitle: "Al-Shati Cooling on the map",
-      districtsLabel: "Districts we serve",
+      districtsLabel: "North Jeddah districts we serve",
       districts: ["Ash Shamaliyah", "Al Rawdah", "Al Hamra", "As Salamah", "An Naim", "As Safa", "Al Marwah", "Obhur"],
     },
     final: {
@@ -256,7 +256,7 @@ export const heatCopy: Record<Lang, HeatCopy> = {
     },
     sticky: { call: "Call", wa: "WhatsApp" },
     footer: {
-      tag: "Washing machine, fridge and AC repair and maintenance in Jeddah.",
+      tag: "Washing machine, fridge and AC repair and maintenance in North Jeddah and across Jeddah.",
       rights: "All rights reserved",
       pages: [
         { label: "Washing machine repair Jeddah", href: "/en/washing-machine-repair" },

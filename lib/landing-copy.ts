@@ -37,7 +37,7 @@ export const landingCopy: Record<Appliance, Record<Lang, LandingCopy>> = {
       },
       serviceName: "تصليح غسالات",
       hero: {
-        label: "غسالات عادي وأتوماتيك · جدة",
+        label: "غسالات عادي وأتوماتيك · شمال جدة",
         h1: "الغسالة وقفت؟",
         h1b: "نصلّحها اليوم.",
         sub: "فني من الشاطئ يوصلك نفس اليوم. نصلّح الغسالات العادي والأتوماتيك وأعطال اللوحات، وعلى الإصلاح ضمان.",
@@ -89,7 +89,7 @@ export const landingCopy: Record<Appliance, Record<Lang, LandingCopy>> = {
       },
       serviceName: "Washing machine repair",
       hero: {
-        label: "Regular and automatic washers · Jeddah",
+        label: "Regular and automatic washers · North Jeddah",
         h1: "Washer stopped?",
         h1b: "We fix it today.",
         sub: "An Al-Shati technician at your door the same day. Regular and automatic washing machines, including control boards, with a guarantee on the repair.",
