@@ -139,7 +139,10 @@ export function ReviewInvite({ lang }: { lang: Lang }) {
                 ))}
               </div>
               <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer" onClick={leave} className="rvw-go">
-                <b>{c.button}</b>
+                <b>
+                  {c.button}
+                  <span className="rvw-arrow" aria-hidden />
+                </b>
                 <small>{c.buttonNote}</small>
               </a>
               <p className="rvw-fine">{c.account}</p>

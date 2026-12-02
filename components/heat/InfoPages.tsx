@@ -39,6 +39,7 @@ function ReviewButton({ lang }: { lang: Lang }) {
     <a href={lang === "ar" ? "/review" : "/en/review"} className="rvw-cta">
       <i aria-hidden>★</i>
       {reviewInviteCopy[lang].button}
+      <span className="rvw-arrow" aria-hidden />
     </a>
   );
 }
