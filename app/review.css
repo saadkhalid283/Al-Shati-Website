@@ -1,0 +1,63 @@
+/* ── /review: the thank-you invitation, and the button that leads to it ── */
+.rvw { min-height: 100vh; display: flex; flex-direction: column; background: var(--sun); }
+.rvw main { flex: 1; display: flex; flex-direction: column; }
+.rvw-lang { font-weight: 700; font-size: 14px; padding: 6px 16px; border: 2px solid var(--night); border-radius: 999px; }
+
+.h-site .rvw-hero { display: grid; justify-items: center; padding-top: 18px; padding-bottom: 44px; background: radial-gradient(120% 90% at 50% 0%, var(--sun-2), var(--sun) 70%); }
+.rvw-card { position: relative; width: 100%; max-width: 520px; box-sizing: border-box; padding: 30px 22px 24px; text-align: center; background: #fff; border-radius: 28px; box-shadow: 0 30px 60px -30px rgba(11, 22, 51, 0.55); animation: rvw-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.rvw-card--thanks { overflow: hidden; }
+.rvw-kicker { margin: 0; font-weight: 800; font-size: 14px; color: var(--sun); }
+.rvw-h1 { margin: 6px 0 0; font-family: var(--font-display), sans-serif; font-weight: 800; font-size: clamp(32px, 8.6vw, 46px); line-height: 1.2; text-wrap: balance; outline: none; }
+.rvw-sub { margin: 14px auto 0; max-width: 36ch; font-size: 17px; line-height: 1.75; font-weight: 500; }
+.rvw-sub--soft { color: var(--ice-ink-2); font-size: 15.5px; }
+
+.rvw-stars { display: flex; justify-content: center; gap: 6px; margin-top: 22px; }
+.rvw-stars svg { width: 40px; height: 40px; fill: #ffb020; animation: rvw-pop 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both; animation-delay: calc(0.25s + var(--i) * 0.09s); }
+
+.h-site a.rvw-go { display: grid; gap: 4px; margin-top: 22px; padding: 18px 16px; border-radius: 18px; background: var(--night); color: #fff; box-shadow: 0 18px 30px -16px rgba(11, 22, 51, 0.75); transition: transform 0.15s ease; }
+.rvw-go b { font-family: var(--font-display), sans-serif; font-size: 22px; font-weight: 800; }
+.rvw-go small { font-size: 13px; opacity: 0.8; }
+.h-site a.rvw-go:hover { transform: translateY(-2px); }
+.h-site a.rvw-go:active { transform: scale(0.98); }
+.rvw-fine { margin: 14px 0 0; font-size: 13px; color: var(--ice-ink-2); }
+
+.h-site .rvw-how { flex: 1; padding-top: 40px; padding-bottom: 44px; color: var(--ice-ink); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.rvw-how .h-h2 { margin: 0; font-size: clamp(30px, 8vw, 44px); }
+.rvw-steps { list-style: none; margin: 22px 0 0; padding: 0; width: 100%; max-width: 520px; display: grid; gap: 10px; text-align: start; }
+.rvw-steps li { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: #fff; border-radius: 16px; font-weight: 700; }
+.rvw-steps span { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--sun); color: #fff; font-weight: 800; }
+.rvw-h3 { margin: 28px 0 0; font-family: var(--font-display), sans-serif; font-size: 19px; }
+.rvw-ideas { list-style: none; margin: 12px 0 0; padding: 0; max-width: 520px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.rvw-ideas li { padding: 8px 14px; border: 2px solid rgba(11, 58, 140, 0.25); border-radius: 999px; font-size: 14px; font-weight: 600; }
+.h-site a.rvw-help { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.rvw-help__ico { flex: none; width: 20px; height: 20px; }
+.h-site .rvw-foot { text-align: center; }
+
+/* thank-you */
+.rvw-bigheart { width: 78px; height: 78px; margin: 0 auto 12px; display: block; fill: var(--sun); animation: rvw-beat 1.5s ease-in-out 0.3s 3; }
+.rvw-hearts { position: absolute; inset: 0; pointer-events: none; }
+.rvw-hearts svg { position: absolute; bottom: -30px; inset-inline-start: calc(6% + var(--i) * 10.5%); width: calc(12px + (var(--i) * 7px) % 17px); fill: var(--sun-2); opacity: 0; animation: rvw-float 3.4s ease-out both; animation-delay: calc((var(--i) * 0.37s) % 1.6s); }
+.rvw-sign { margin: 20px 0 0; font-family: var(--font-display), sans-serif; font-weight: 800; font-size: 17px; }
+.rvw-after { position: relative; margin-top: 22px; display: grid; justify-items: center; gap: 12px; }
+.h-site a.rvw-pill { padding: 12px 26px; border-radius: 999px; background: var(--night); color: #fff; font-weight: 700; }
+.rvw-after p { margin: 0; font-size: 13px; color: var(--ice-ink-2); }
+.rvw-after p a { text-decoration: underline; }
+.rvw-after button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+
+/* the button on the reviews page */
+.h-site a.rvw-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; max-width: 480px; min-height: 58px; padding: 10px 22px; border-radius: 999px; background: #fff; color: var(--night); font-weight: 800; font-size: 17px; box-shadow: 0 14px 28px -16px rgba(11, 22, 51, 0.6); }
+.rvw-cta i { font-style: normal; color: #ffb020; font-size: 19px; }
+.h-site section.rvw-band { display: grid; justify-items: center; text-align: center; padding-top: 8px; padding-bottom: 48px; background: var(--ice); color: var(--ice-ink); }
+.rvw-band p { margin: 0; max-width: 34ch; font-weight: 700; line-height: 1.7; }
+.h-site .rvw-band a.rvw-cta { background: var(--night); color: #fff; }
+
+@keyframes rvw-rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes rvw-pop { from { opacity: 0; transform: scale(0.2) rotate(-40deg); } }
+@keyframes rvw-beat { 0%, 100% { transform: scale(1); } 20% { transform: scale(1.16); } 40% { transform: scale(1); } 60% { transform: scale(1.1); } }
+@keyframes rvw-float { 15% { opacity: 0.55; } to { opacity: 0; transform: translateY(-440px) rotate(14deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .rvw-card, .rvw-stars svg, .rvw-bigheart { animation: none; }
+  .rvw-hearts { display: none; }
+}
+
+.h-site .h-hero__pitch a.rvw-cta { display: flex; box-sizing: border-box; width: 100%; }

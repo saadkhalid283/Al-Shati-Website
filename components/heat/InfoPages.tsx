@@ -6,13 +6,14 @@ import { ar, heatCopy } from "@/lib/heat-copy";
 import { landingCopy } from "@/lib/landing-copy";
 import { aboutCopy, areaNote, pagesCopy, type InfoPage } from "@/lib/pages-copy";
 import { jsonLdHtml } from "@/lib/seo";
+import { reviewInviteCopy } from "@/lib/review-copy";
 import type { Lang } from "@/lib/types";
 import { AcIllus, FridgeIllus, WasherIllus } from "./Illus";
 import { PricingBody } from "./PriceSection";
 import { BrandWall, Breadcrumbs, PhotoBanner, CallButtons, Cooldown, ContactBlock, FaqBlock, PageShell, faqJsonLd, spaced } from "./parts";
 
 /** Orange top of every info page: breadcrumb, headline, both buttons. */
-function InfoHero({ lang, page, visual }: { lang: Lang; page: InfoPage; visual?: React.ReactNode }) {
+function InfoHero({ lang, page, visual, extra }: { lang: Lang; page: InfoPage; visual?: React.ReactNode; extra?: React.ReactNode }) {
   const c = heatCopy[lang];
   const p = pagesCopy[page][lang];
   return (
@@ -26,8 +27,19 @@ function InfoHero({ lang, page, visual }: { lang: Lang; page: InfoPage; visual?:
         <h1 className="h-h1 h-h1--info">{p.h1}</h1>
         <p className="h-sub">{p.sub}</p>
         <CallButtons call={c.hero.call} waLabel={c.hero.wa} waMsg={p.waMsg} lead={`${page}-hero`} id="hero-ctas" />
+        {extra}
       </div>
     </section>
+  );
+}
+
+/** Leads to our thank-you page, which opens the Google review box. */
+function ReviewButton({ lang }: { lang: Lang }) {
+  return (
+    <a href={lang === "ar" ? "/review" : "/en/review"} className="rvw-cta">
+      <i aria-hidden>★</i>
+      {reviewInviteCopy[lang].button}
+    </a>
   );
 }
 
@@ -131,6 +143,7 @@ export function InfoPageView({ page, lang }: { page: InfoPage; lang: Lang }) {
         <InfoHero
           lang={lang}
           page="reviews"
+          extra={<ReviewButton lang={lang} />}
           visual={
             <a href={MAPS_URL} target="_blank" rel="noreferrer" className="h-score">
               <span className="h-temp">{score}</span>
@@ -143,6 +156,10 @@ export function InfoPageView({ page, lang }: { page: InfoPage; lang: Lang }) {
       <PhotoBanner lang={lang} page="reviews" />
         <Cooldown />
         <ReviewsThermo lang={lang} />
+        <section className="rvw-band">
+          <p>{isAr ? "صلّحنا لك جهازك؟ شاركنا تجربتك." : "Have we repaired something for you? Share your experience."}</p>
+          <ReviewButton lang={lang} />
+        </section>
       </PageShell>
     );
   }

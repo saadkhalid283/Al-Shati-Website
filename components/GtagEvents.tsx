@@ -18,7 +18,8 @@ export function GtagEvents() {
   useEffect(() => {
     function handleClick(e: MouseEvent) {
       const anchor = (e.target as Element).closest("a[href]") as HTMLAnchorElement | null;
-      if (!anchor || !window.gtag) return;
+      // data-no-lead: after-service links (e.g. a complaint from /review) are not new leads.
+      if (!anchor || !window.gtag || anchor.hasAttribute("data-no-lead")) return;
 
       const href = anchor.getAttribute("href") ?? "";
       const source = anchor.dataset.lead ?? "other";
