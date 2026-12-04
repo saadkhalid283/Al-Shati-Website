@@ -5,7 +5,7 @@ import type { Lang } from "./types";
 /* One place for every price on the site. Change a number here and the cards,
    booking sheet, WhatsApp message, FAQs and search data all follow. */
 export const APPLIANCE_ORDER: Appliance[] = ["washer", "fridge", "ac"];
-export const CHECK_FEE: Record<Appliance, number> = { washer: 100, fridge: 100, ac: 50 };
+export const CHECK_FEE: Record<Appliance, number> = { washer: 50, fridge: 50, ac: 50 };
 export const CURRENCY = "SAR";
 
 export function feeParts(a: Appliance, lang: Lang) {
@@ -180,11 +180,11 @@ export function homePriceFaq(lang: Lang) {
   return lang === "ar"
     ? {
         q: "كم تكلف الزيارة والفحص؟",
-        a: `الزيارة والفحص الشامل: ${feeText("washer", "ar")} للغسالات والثلاجات، و${feeText("ac", "ar")} للمكيفات. بعدها سعر الإصلاح يعتمد على العطل، ونتفق عليه معك بمكالمة سريعة قبل أي شغل.`,
+        a: `الزيارة والفحص الشامل: ${feeText("washer", "ar")} للغسالات والثلاجات والمكيفات. بعدها سعر الإصلاح يعتمد على العطل، ونتفق عليه معك بمكالمة سريعة قبل أي شغل.`,
       }
     : {
         q: "How much is a visit?",
-        a: `A visit and full check is ${feeText("washer", "en")} for washers and fridges, and ${feeText("ac", "en")} for ACs. After that the repair price depends on the fault, and we settle it with you on a quick call before any work starts.`,
+        a: `A visit and full check is ${feeText("washer", "en")} for washers, fridges and ACs. After that the repair price depends on the fault, and we settle it with you on a quick call before any work starts.`,
       };
 }
 

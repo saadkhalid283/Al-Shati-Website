@@ -16,7 +16,7 @@ export const pagesCopy: Record<InfoPage, Record<Lang, PageCopy>> = {
     ar: {
       meta: {
         title: "أسعار تصليح الغسالات والثلاجات والمكيفات في جدة",
-        description: `زيارة وفحص شامل: ${feeText("washer", "ar")} للغسالات والثلاجات، و${feeText("ac", "ar")} للمكيفات. وسعر الإصلاح نتفق عليه معك بمكالمة سريعة قبل أي شغل.`,
+        description: `زيارة وفحص شامل: ${feeText("washer", "ar")} للغسالات والثلاجات والمكيفات. وسعر الإصلاح نتفق عليه معك بمكالمة سريعة قبل أي شغل.`,
       },
       label: "الأسعار · جدة",
       h1: "اعرف السعر قبل ما تحجز.",
@@ -26,7 +26,7 @@ export const pagesCopy: Record<InfoPage, Record<Lang, PageCopy>> = {
     en: {
       meta: {
         title: "Prices: Washer, Fridge and AC Repair in Jeddah",
-        description: `Visit and full check: ${feeText("washer", "en")} for washers and fridges, ${feeText("ac", "en")} for ACs. The repair price is settled with you on a quick call before any work.`,
+        description: `Visit and full check: ${feeText("washer", "en")} for washers, fridges and ACs. The repair price is settled with you on a quick call before any work.`,
       },
       label: "Prices · Jeddah",
       h1: "Know the price before you book.",
